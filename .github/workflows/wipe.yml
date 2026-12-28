@@ -1,0 +1,26 @@
+name: Wipe repo
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Напиши DELETE, чтобы стереть все файлы'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  wipe:
+    if: inputs.confirm == 'DELETE'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Delete everything except workflows
+        run: |
+          git rm -r -q --ignore-unmatch -- . ':!.github'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -m "Wipe repository"
+          git push
