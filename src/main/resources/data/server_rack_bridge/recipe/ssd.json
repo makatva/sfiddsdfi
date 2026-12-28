@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "QQQ",
+    "RHR",
+    "GGG"
+  ],
+  "key": {
+    "Q": "minecraft:quartz",
+    "R": "minecraft:redstone",
+    "H": "server_rack_bridge:hdd",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "server_rack_bridge:ssd",
+    "count": 1
+  }
+}
