@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RRR",
+    "III",
+    "G G"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:gold_nugget"
+  },
+  "result": {
+    "id": "server_rack_bridge:ram_basic",
+    "count": 1
+  }
+}
