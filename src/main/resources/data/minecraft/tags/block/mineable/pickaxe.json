@@ -1,7 +1,0 @@
-{
-  "values": [
-    "server_rack_bridge:server_rack",
-    "server_rack_bridge:global_server_rack",
-    "server_rack_bridge:data_terminal"
-  ]
-}
