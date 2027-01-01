@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "hub.quot736.serverrack.mixin",
-  "client": [
-    "DesktopMixin"
-  ]
-}
