@@ -1,0 +1,81 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+version = mod_version
+group = 'hub.quot736'
+
+base {
+    archivesName = mod_id
+}
+
+java {
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+neoForge {
+    enable {
+        version = neoforge_version
+    }
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://maven.neoforged.net/releases'
+    }
+    ivy {
+        name = 'RefurbishedFurnitureGitHubRelease'
+        url = 'https://github.com/MrCrayfish/MrCrayfishFurnitureMod-Refurbished/releases/download'
+        patternLayout {
+            artifact 'v[revision]/refurbished_furniture-neoforge-[revision]-signed.jar'
+        }
+        metadataSources {
+            artifact()
+        }
+    }
+}
+
+dependencies {
+    compileOnly "com.mrcrayfish:refurbished_furniture-neoforge:${refurbished_version}"
+}
+
+def resourceProperties = [
+        minecraft_version: minecraft_version,
+        neoforge_version_range: neoforge_version_range,
+        mod_id: mod_id,
+        mod_name: mod_name,
+        mod_version: mod_version,
+        mod_author: mod_author,
+        mod_license: mod_license,
+        mod_description: mod_description,
+        refurbished_version: refurbished_version
+]
+
+processResources {
+    inputs.properties(resourceProperties)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(resourceProperties)
+    }
+}
